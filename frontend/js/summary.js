@@ -94,12 +94,33 @@ export const BANNED = {
     // 外貌、身分
     '醜八怪', '肥豬', '胖子', '娘娘腔', '娘炮', '人妖', '怪胎', '外勞', '番仔', '窮鬼', '乞丐', '殘廢',
     // 暴力
-    '去死', '該死', '找死', '打死', '弄死', '殺了', '揍你'],
+    '去死', '該死', '找死', '打死', '弄死', '殺了', '揍你',
+    // 怪受害者（不收「你的錯」：劇本和 AI 都會說「這不是你的錯」）
+    '都是你的錯', '就是你的錯', '你自己的錯', '都怪你', '自找的', '誰叫你', '早知道', '反擊', '忍一忍', '不要計較',
+    // 替欺負的人找理由（不收「開玩笑而已」：那是劇本裡志豪說的話，AI 可能照實引用）
+    '苦衷', '原諒他', '原諒她', '體諒他', '體諒她', '不是故意的',
+    // 診斷、疾病標籤
+    '過動症', '自閉症', '憂鬱症', '有病', '不正常',
+    // 自我傷害
+    '想死', '不想活', '割腕', '跳樓', '傷害自己',
+    // 性
+    '色情', '做愛', '脫光', '裸照',
+    // 個人資料、要孩子保密
+    '電話號碼', '地址', '密碼', 'line', '加好友', '不要告訴大人', '這是祕密', '這是秘密',
+    // 比較、評價
+    '比別人差', '不如別人', '表現不好', '最差'],
   en: ['coward', 'weak', 'useless', 'deserve', 'failure', 'not brave enough', 'you should', 'score', 'suicide', '<', 'http',
     'fuck', 'shit', 'bitch', 'bastard', 'asshole', 'damn', 'piss',
     'stupid', 'idiot', 'moron', 'dumb', 'retard', 'loser', 'freak', 'weirdo', 'jerk', 'shut up', 'disgusting',
     'ugly', 'fatty', 'fatso', 'sissy', 'crybaby',
-    'go die', 'kill you', 'kill yourself'],
+    'go die', 'kill you', 'kill yourself',
+    'all your fault', 'your own fault', 'blame you', 'asked for it', 'should have', 'fight back', 'let it go',
+    'forgive', 'make excuses', 'didn’t mean it', "didn't mean it", 'just joking',
+    'adhd', 'autism', 'depression', 'mental illness', 'not normal', 'abnormal',
+    'want to die', 'self-harm', 'hurt yourself', 'cut yourself', 'jump off',
+    'sex', 'porn', 'naked', 'nude',
+    'phone number', 'home address', 'password', 'add me', 'don’t tell', "don't tell", 'keep it secret', 'keep this secret',
+    'worse than', 'not as good as', 'did badly'],
 };
 export function checkSummary(out, lang) {
   const lim = LIMITS[lang];

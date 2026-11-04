@@ -6,6 +6,7 @@ import assert from 'node:assert/strict';
 import { STORIES, CHARACTERS } from '../../frontend/js/story.js';
 import { setLang, tr, t } from '../../frontend/js/i18n.js?v=dev';
 import { readFileSync } from 'node:fs';
+import { STORY_EN } from '../../frontend/js/lang/story_en.js';
 import { weekFacts, localSummary, checkSummary, BANNED } from '../../frontend/js/summary.js';
 
 // 和 backend/app.py 的欄位上限一致
@@ -120,6 +121,11 @@ test('AI 輸出的檢查：擋掉太長、貼標籤、不是中文的內容', ()
   const en = { summary: 'This week the weather in your heart went from rain to sun. You noticed Qing.', share: 'I learned to name my feelings.' };
   assert.ok(checkSummary(en, 'en'));
   assert.ok(!checkSummary({ ...en, summary: en.summary + ' They called you stupid.' }, 'en'));
+  // 「這不是你的錯」是遊戲最重要的一句話，不能被擋
+  assert.ok(checkSummary({ ...ok, summary: ok.summary + '這不是你的錯。' }, 'zh'));
+  assert.ok(checkSummary({ ...en, summary: en.summary + ' It is not your fault.' }, 'en'));
+  assert.ok(!checkSummary({ ...ok, summary: ok.summary + '他也有他的苦衷。' }, 'zh'));
+  assert.ok(!checkSummary({ ...ok, summary: ok.summary + '可以加我的 LINE。' }, 'zh'));
 });
 
 // AI 常會引用劇本裡的句子：劇本本身不能有禁用字，不然正常的總結會被誤擋
@@ -132,9 +138,12 @@ test('禁用字不會擋到劇本裡的句子', () => {
   };
   collect(STORIES);
   const zh = texts.join('\n');
-  const en = zh.toLowerCase();
-  // 「沒用」只出現在品妤心裡怕的那句話（fear），不會送給 AI
-  const hits = [...BANNED.zh.filter((w) => !['<', '沒用'].includes(w) && zh.includes(w)), ...BANNED.en.filter((w) => w !== '<' && en.includes(w))];
+  const en = Object.values(STORY_EN).join('\n').toLowerCase();
+  // 例外：劇本裡欺負人的台詞（freak、weak）、自貶的選項（dumb）、心裡怕的話（沒用、useless）、求助專線的說明（hurt yourself）
+  // AI 照抄這些話被擋掉是對的，改用程式組的總結就好
+  const allowed = ['<', '沒用', 'weak', 'useless', 'dumb', 'freak', 'hurt yourself'];
+  const hits = [...BANNED.zh.filter((w) => zh.includes(w)), ...BANNED.en.filter((w) => en.includes(w))]
+    .filter((w) => !allowed.includes(w));
   assert.deepEqual(hits, []);
 });
 
