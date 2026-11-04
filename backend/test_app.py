@@ -73,6 +73,14 @@ def test_bad_ai_output_is_dropped(client, monkeypatch):
     assert client.post("/summary", json=FACTS).status_code == 503
 
 
+def test_profanity_is_dropped(client, monkeypatch):
+    async def rude(facts):
+        return server.Summary(summary="週一，他們罵你白痴，可是你還是去找了老師。", share="我去找了老師。")
+
+    monkeypatch.setattr(server, "generate", rude)
+    assert client.post("/summary", json=FACTS).status_code == 503
+
+
 def test_ai_error_or_timeout(client, monkeypatch):
     async def boom(facts):
         raise RuntimeError("quota exceeded")

@@ -5,7 +5,8 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { STORIES, CHARACTERS } from '../../frontend/js/story.js';
 import { setLang, tr, t } from '../../frontend/js/i18n.js?v=dev';
-import { weekFacts, localSummary, checkSummary } from '../../frontend/js/summary.js';
+import { readFileSync } from 'node:fs';
+import { weekFacts, localSummary, checkSummary, BANNED } from '../../frontend/js/summary.js';
 
 // 和 backend/app.py 的欄位上限一致
 const MAX = { role: 24, day: 16, weather: 16, feel: 24, text: 200, who: 24 };
@@ -114,4 +115,37 @@ test('AI 輸出的檢查：擋掉太長、貼標籤、不是中文的內容', ()
   assert.ok(!checkSummary({ ...ok, summary: 'This is not Chinese at all, but long enough.' }, 'zh'));
   assert.ok(!checkSummary({ summary: ok.summary }, 'zh'));
   assert.ok(!checkSummary(ok, 'fr'));
+  assert.ok(!checkSummary({ ...ok, summary: ok.summary + '他們罵你白痴。' }, 'zh'));
+  assert.ok(!checkSummary({ ...ok, share: '我不想再當怪胎。' }, 'zh'));
+  const en = { summary: 'This week the weather in your heart went from rain to sun. You noticed Qing.', share: 'I learned to name my feelings.' };
+  assert.ok(checkSummary(en, 'en'));
+  assert.ok(!checkSummary({ ...en, summary: en.summary + ' They called you stupid.' }, 'en'));
+});
+
+// AI 常會引用劇本裡的句子：劇本本身不能有禁用字，不然正常的總結會被誤擋
+test('禁用字不會擋到劇本裡的句子', () => {
+  const texts = [];
+  const collect = (v) => {
+    if (typeof v === 'string') texts.push(v);
+    else if (Array.isArray(v)) v.forEach(collect);
+    else if (v && typeof v === 'object') Object.values(v).forEach(collect);
+  };
+  collect(STORIES);
+  const zh = texts.join('\n');
+  const en = zh.toLowerCase();
+  // 「沒用」只出現在品妤心裡怕的那句話（fear），不會送給 AI
+  const hits = [...BANNED.zh.filter((w) => !['<', '沒用'].includes(w) && zh.includes(w)), ...BANNED.en.filter((w) => w !== '<' && en.includes(w))];
+  assert.deepEqual(hits, []);
+});
+
+// 後端也檢查一次，兩份清單要一樣
+test('禁用字：前端和後端的清單一樣', () => {
+  const py = readFileSync(new URL('../../backend/app.py', import.meta.url), 'utf8');
+  const block = py.slice(py.indexOf('BANNED = {'), py.indexOf('}', py.indexOf('BANNED = {')));
+  const list = (lang) => {
+    const part = block.slice(block.indexOf(`"${lang}":`)).split(']')[0];
+    return [...part.matchAll(/"([^"]+)"/g)].map((m) => m[1]).slice(1);
+  };
+  assert.deepEqual(list('zh'), BANNED.zh);
+  assert.deepEqual(list('en'), BANNED.en);
 });

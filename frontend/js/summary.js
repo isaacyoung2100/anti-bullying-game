@@ -83,9 +83,23 @@ export function localSummary(f) {
 
 // AI 寫的內容在畫出來之前再檢查一次（後端也檢查過）：長度、語言、不能有的字眼
 const LIMITS = { zh: { text: 220, share: 40 }, en: { text: 900, share: 160 } };
-const BANNED = {
-  zh: ['冷漠', '懦弱', '膽小', '沒用', '活該', '失敗', '不夠勇敢', '你應該', '分數', '及格', '自殺', '<', 'http'],
-  en: ['coward', 'weak', 'useless', 'deserve', 'failure', 'not brave enough', 'you should', 'score', 'suicide', '<', 'http'],
+// 髒話和罵人的字只收整個詞，不收單一個字（「死」「幹」「神經」「媽的」劇本裡都有正常的用法，例如「媽媽的口音」）
+// 英文是找字串，太短的字會誤擋（fat 會擋到 father），所以只收不會出現在一般字裡的詞
+export const BANNED = {
+  zh: ['冷漠', '懦弱', '膽小', '沒用', '活該', '失敗', '不夠勇敢', '你應該', '分數', '及格', '自殺', '<', 'http',
+    // 髒話
+    '幹你', '幹您', '操你', '他媽的', '你媽的', '靠北', '靠杯', '靠腰', '機掰', '雞掰', '王八', '混蛋', '賤人', '賤貨', '婊子', '畜生',
+    // 罵人
+    '白痴', '白癡', '智障', '腦殘', '低能', '笨蛋', '蠢蛋', '蠢貨', '豬頭', '廢物', '北七', '白目', '神經病', '瘋子', '三八', '屁孩', '死小孩', '噁心', '閉嘴', '滾開',
+    // 外貌、身分
+    '醜八怪', '肥豬', '胖子', '娘娘腔', '娘炮', '人妖', '怪胎', '外勞', '番仔', '窮鬼', '乞丐', '殘廢',
+    // 暴力
+    '去死', '該死', '找死', '打死', '弄死', '殺了', '揍你'],
+  en: ['coward', 'weak', 'useless', 'deserve', 'failure', 'not brave enough', 'you should', 'score', 'suicide', '<', 'http',
+    'fuck', 'shit', 'bitch', 'bastard', 'asshole', 'damn', 'piss',
+    'stupid', 'idiot', 'moron', 'dumb', 'retard', 'loser', 'freak', 'weirdo', 'jerk', 'shut up', 'disgusting',
+    'ugly', 'fatty', 'fatso', 'sissy', 'crybaby',
+    'go die', 'kill you', 'kill yourself'],
 };
 export function checkSummary(out, lang) {
   const lim = LIMITS[lang];

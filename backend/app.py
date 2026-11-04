@@ -108,9 +108,22 @@ Rules:
 
 # 和 frontend/js/summary.js 的 checkSummary 一樣
 LIMITS = {"zh": (220, 40), "en": (900, 160)}
+# 髒話和罵人的字只收整個詞，不收單一個字；英文太短的字會誤擋（fat 會擋到 father），所以不收
 BANNED = {
-    "zh": ["冷漠", "懦弱", "膽小", "沒用", "活該", "失敗", "不夠勇敢", "你應該", "分數", "及格", "自殺", "<", "http"],
-    "en": ["coward", "weak", "useless", "deserve", "failure", "not brave enough", "you should", "score", "suicide", "<", "http"],
+    "zh": ["冷漠", "懦弱", "膽小", "沒用", "活該", "失敗", "不夠勇敢", "你應該", "分數", "及格", "自殺", "<", "http",
+           # 髒話
+           "幹你", "幹您", "操你", "他媽的", "你媽的", "靠北", "靠杯", "靠腰", "機掰", "雞掰", "王八", "混蛋", "賤人", "賤貨", "婊子", "畜生",
+           # 罵人
+           "白痴", "白癡", "智障", "腦殘", "低能", "笨蛋", "蠢蛋", "蠢貨", "豬頭", "廢物", "北七", "白目", "神經病", "瘋子", "三八", "屁孩", "死小孩", "噁心", "閉嘴", "滾開",
+           # 外貌、身分
+           "醜八怪", "肥豬", "胖子", "娘娘腔", "娘炮", "人妖", "怪胎", "外勞", "番仔", "窮鬼", "乞丐", "殘廢",
+           # 暴力
+           "去死", "該死", "找死", "打死", "弄死", "殺了", "揍你"],
+    "en": ["coward", "weak", "useless", "deserve", "failure", "not brave enough", "you should", "score", "suicide", "<", "http",
+           "fuck", "shit", "bitch", "bastard", "asshole", "damn", "piss",
+           "stupid", "idiot", "moron", "dumb", "retard", "loser", "freak", "weirdo", "jerk", "shut up", "disgusting",
+           "ugly", "fatty", "fatso", "sissy", "crybaby",
+           "go die", "kill you", "kill yourself"],
 }
 
 
