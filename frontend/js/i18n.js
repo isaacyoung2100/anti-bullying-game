@@ -1,7 +1,7 @@
 // 中英文切換
 // - 劇本文字：tr(中文原文) 查 STORY_EN 翻譯表；劇本結構兩種語言共用，機制完全一樣
 // - 介面文字：t(key, ...參數) 查下面的 UI 表
-// - 語言來源：網址 ?lang=en 優先，其次是上次的選擇（localStorage），預設中文
+// - 語言來源：網址 ?lang=en 優先，其次是上次的選擇（localStorage），預設英文（研討會展示用）
 
 import { STORY_EN } from './lang/story_en.js?v=dev';
 
@@ -315,7 +315,7 @@ function initialLang() {
     const saved = localStorage.getItem('lang');
     if (saved === 'en' || saved === 'zh') return saved;
   } catch { /* 私密瀏覽等情況讀不到，就用預設 */ }
-  return 'zh';
+  return 'en';
 }
 
 let lang = initialLang();

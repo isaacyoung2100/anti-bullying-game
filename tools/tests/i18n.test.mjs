@@ -46,7 +46,7 @@ test('日記：兩種語言的情緒象限、情緒詞、每天的引導問題�
 });
 
 // 英文版一致性：人名、數字、標點（逐句和中文比對）
-const NAMES_EN = { 阿哲: 'Azhe', 小雨: 'Xiaoyu', 阿明: 'Aming', 阿凱: 'Kai', 小晴: 'Qing', 品妤: 'Pinyu', 志豪: 'Zhihao', 冠宇: 'Guanyu', 佳佳: 'Jiajia', 欣儀: 'Xinyi' };
+const NAMES_EN = { 阿哲: 'Sam', 小雨: 'Amy', 阿明: 'Tom', 阿凱: 'Ben', 小晴: 'Lily', 品妤: 'Emma', 志豪: 'Zhihao', 冠宇: 'Guanyu', 佳佳: 'Jiajia', 欣儀: 'Xinyi' };
 
 test('英文版：中文提到的人名，英文也要提到（同一個拼法）', () => {
   const bad = [];

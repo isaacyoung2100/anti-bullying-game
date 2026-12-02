@@ -118,7 +118,7 @@ test('AI 輸出的檢查：擋掉太長、貼標籤、不是中文的內容', ()
   assert.ok(!checkSummary(ok, 'fr'));
   assert.ok(!checkSummary({ ...ok, summary: ok.summary + '他們罵你白痴。' }, 'zh'));
   assert.ok(!checkSummary({ ...ok, share: '我不想再當怪胎。' }, 'zh'));
-  const en = { summary: 'This week the weather in your heart went from rain to sun. You noticed Qing.', share: 'I learned to name my feelings.' };
+  const en = { summary: 'This week the weather in your heart went from rain to sun. You noticed Lily.', share: 'I learned to name my feelings.' };
   assert.ok(checkSummary(en, 'en'));
   assert.ok(!checkSummary({ ...en, summary: en.summary + ' They called you stupid.' }, 'en'));
   // 「這不是你的錯」是遊戲最重要的一句話，不能被擋

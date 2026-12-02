@@ -12,7 +12,7 @@ const bare = (s) => s
   .replace(/「/g, '『').replace(/」/g, '』').replace(/“/g, '‘').replace(/”/g, '’')
   .replace(/[。．.！!？?…，,]+(?=[』’]?$)/, '');
 
-// 列出名字：中文用「、」；英文最後兩個用 and（Xiaoyu, Kai and Qing）
+// 列出名字：中文用「、」；英文最後兩個用 and（Amy, Ben and Lily）
 const list = (xs) => (getLang() === 'en' && xs.length > 1
   ? `${xs.slice(0, -1).join(', ')} and ${xs.at(-1)}`
   : xs.join(t('listSep')));
