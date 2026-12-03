@@ -170,7 +170,8 @@ async def generate(facts: Facts) -> Summary:
     from google.genai import types
 
     if _client is None:
-        _client = genai.Client(api_key=API_KEY)
+        # 指定 v1beta：新版套件預設用 v1，那裡沒有 gemini-flash-lite-latest，會一直 404
+        _client = genai.Client(api_key=API_KEY, http_options=types.HttpOptions(api_version="v1beta"))
     res = await _client.aio.models.generate_content(
         model=MODEL,
         contents=json.dumps(facts.model_dump(), ensure_ascii=False),
